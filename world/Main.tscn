@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://blkdkjk0bq5rk"]
+
+[ext_resource type="PackedScene" uid="uid://dhwn8nw7ve2bp" path="res://entities/player/player_character.tscn" id="1_fomvs"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oxuid"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fomvs"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fomvs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_47ugy"]
+size = Vector2(1369, 121)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+material = SubResource("CanvasItemMaterial_oxuid")
+physics_material_override = SubResource("PhysicsMaterial_fomvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+material = SubResource("CanvasItemMaterial_fomvs")
+position = Vector2(671, 421)
+shape = SubResource("RectangleShape2D_47ugy")
+debug_color = Color(0.4590035, 0.5147175, 0.789381, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D/CollisionShape2D"]
+offset_left = -685.0
+offset_top = -58.0
+offset_right = 685.0
+offset_bottom = 61.0
+color = Color(0.5372549, 0.2, 0.34117648, 1)
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("1_fomvs")]
+position = Vector2(199, 296)
