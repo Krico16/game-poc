@@ -324,8 +324,7 @@ shape = SubResource("RectangleShape2D_oriye")
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="PlayerBody"]
 position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_da08j")
-animation = &"idle"
-frame_progress = 0.099580325
+animation = &"attack"
 
 [node name="StateMachine" parent="." node_paths=PackedStringArray("default_state") instance=ExtResource("6_wepyd")]
 default_state = NodePath("PlayerStateIdle")
@@ -338,3 +337,7 @@ script = ExtResource("8_da08j")
 
 [node name="PlayerStateAttack" type="Node" parent="StateMachine"]
 script = ExtResource("9_taaaw")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(60, 0)
+zoom = Vector2(2, 2)

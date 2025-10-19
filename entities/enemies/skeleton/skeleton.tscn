@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://nfbynh7ncgbs"]
+[gd_scene load_steps=34 format=3 uid="uid://nfbynh7ncgbs"]
 
 [ext_resource type="Texture2D" uid="uid://csd8cyhxj7lym" path="res://entities/enemies/skeleton/assets/Idle.png" id="1_7jsv5"]
 [ext_resource type="Texture2D" uid="uid://da24m5cfoxdwq" path="res://entities/enemies/skeleton/assets/Attack.png" id="1_q87sb"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://c3txf5q2t7mxl" path="res://entities/enemies/skeleton/assets/Death.png" id="2_0usyd"]
 [ext_resource type="Texture2D" uid="uid://cq3pdpi2vkuul" path="res://entities/enemies/skeleton/assets/Walk.png" id="3_2v22i"]
 [ext_resource type="Texture2D" uid="uid://cm3saewd52scr" path="res://entities/enemies/skeleton/assets/Take Hit.png" id="3_n4p7n"]
-[ext_resource type="Script" uid="uid://du2h8qld1gr1m" path="res://systems/state_machine.gd" id="6_ocggl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ocggl"]
 atlas = ExtResource("1_q87sb")
@@ -133,7 +132,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"attack",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -205,7 +204,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udmr7"]
-size = Vector2(53, 60.5)
+size = Vector2(42, 60.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q87sb"]
 size = Vector2(75, 51)
@@ -217,11 +216,10 @@ script = ExtResource("1_udmr7")
 
 [node name="SkeletonSprite" type="AnimatedSprite2D" parent="Skeleton"]
 sprite_frames = SubResource("SpriteFrames_ocggl")
-animation = &"take_damage"
-frame_progress = 0.18161212
+frame_progress = 0.19174057
 
 [node name="SkeletonHitbox" type="CollisionShape2D" parent="Skeleton"]
-position = Vector2(5.5, -2.75)
+position = Vector2(0, -2.75)
 shape = SubResource("RectangleShape2D_udmr7")
 
 [node name="SkeletonDamageArea" type="Area2D" parent="Skeleton"]
@@ -229,6 +227,3 @@ shape = SubResource("RectangleShape2D_udmr7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Skeleton/SkeletonDamageArea"]
 position = Vector2(27.5, -3.5)
 shape = SubResource("RectangleShape2D_q87sb")
-
-[node name="StateMachine" type="Node" parent="Skeleton"]
-script = ExtResource("6_ocggl")

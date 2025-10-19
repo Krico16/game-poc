@@ -1,0 +1,144 @@
+[gd_scene load_steps=21 format=3 uid="uid://fohiv88midf2"]
+
+[ext_resource type="Texture2D" uid="uid://p1jcaxd3ag0d" path="res://entities/template/player katana continuous attack 80x64.png" id="1_n7hrq"]
+[ext_resource type="Texture2D" uid="uid://cks6lirlxqf2b" path="res://entities/template/player katana run 48x48.png" id="2_5uey8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8wh0"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5tmi"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oksvt"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkj0p"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukrt5"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx31i"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oy0n"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rshrr"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xtlr"]
+atlas = ExtResource("1_n7hrq")
+region = Rect2(640, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpme2"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38ypl"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy64h"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fq64v"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjuiu"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnll1"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybqld"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ntwr"]
+atlas = ExtResource("2_5uey8")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a2xsn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8wh0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k5tmi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oksvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkj0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukrt5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx31i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oy0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rshrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xtlr")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpme2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38ypl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iy64h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fq64v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjuiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnll1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybqld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ntwr")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+sprite_frames = SubResource("SpriteFrames_a2xsn")
+animation = &"new_animation"
